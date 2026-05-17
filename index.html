@@ -1,0 +1,2064 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>高职建设需求目标地图</title>
+  <style>
+    :root {
+      --bg: #f5f7f6;
+      --panel: #ffffff;
+      --ink: #18231f;
+      --muted: #66746e;
+      --line: #d9e0dc;
+      --soft: #eef3f1;
+      --policy: #245f9f;
+      --course: #b45c2a;
+      --textbook: #7256a0;
+      --teacher: #247f82;
+      --competition: #587d2b;
+      --project: #8a4e86;
+      --industry: #9a7620;
+      --quality: #596577;
+      --data: #2d7075;
+      --outcome: #7c5a2d;
+      --danger: #9b4c45;
+      --shadow: 0 18px 42px rgba(25, 38, 33, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.86), rgba(255,255,255,0.35) 360px, rgba(245,247,246,1)),
+        var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      letter-spacing: 0;
+    }
+
+    a { color: #245f9f; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .page {
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: center;
+      padding: 18px 24px;
+      background: rgba(255,255,255,0.9);
+      border-bottom: 1px solid rgba(104,118,111,0.18);
+      backdrop-filter: blur(14px);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.2;
+      font-weight: 760;
+    }
+
+    .brand p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      border: 1px solid rgba(90,105,98,0.22);
+      background: #fff;
+      color: #26332e;
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn:hover,
+    .btn.active {
+      color: var(--policy);
+      border-color: rgba(36,95,159,0.5);
+      box-shadow: 0 8px 18px rgba(36,95,159,0.12);
+    }
+
+    .hero {
+      padding: 22px 24px 14px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(360px, 0.8fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .intro,
+    .principle {
+      background: var(--panel);
+      border: 1px solid rgba(104,118,111,0.18);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    .intro h2,
+    .principle h2 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      line-height: 1.3;
+    }
+
+    .intro p,
+    .principle p {
+      margin: 0;
+      color: #3c4944;
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .kpi {
+      padding: 12px;
+      border-radius: 10px;
+      background: #f7faf8;
+      border: 1px solid rgba(104,118,111,0.16);
+    }
+
+    .kpi b {
+      display: block;
+      font-size: 20px;
+      line-height: 1;
+      color: #20342d;
+      margin-bottom: 5px;
+    }
+
+    .kpi span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 250px minmax(720px, 1fr) 380px;
+      gap: 16px;
+      padding: 0 24px 24px;
+      align-items: start;
+    }
+
+    .framework {
+      padding: 0 24px 18px;
+    }
+
+    .framework-panel,
+    .official-panel {
+      background: rgba(255,255,255,0.94);
+      border: 1px solid rgba(104,118,111,0.2);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    .framework-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, .55fr);
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 14px;
+    }
+
+    .framework-head h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      line-height: 1.35;
+    }
+
+    .framework-head p,
+    .update-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.68;
+    }
+
+    .update-note {
+      padding: 12px;
+      border-radius: 10px;
+      background: #f7faf8;
+      border: 1px solid rgba(104,118,111,0.16);
+    }
+
+    .dimension-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .dimension-card {
+      border: 1px solid rgba(104,118,111,0.18);
+      border-radius: 10px;
+      background: #fff;
+      padding: 14px;
+      min-height: 164px;
+    }
+
+    .dimension-card b {
+      display: inline-flex;
+      align-items: center;
+      margin-bottom: 8px;
+      color: #1f2d28;
+      font-size: 14px;
+    }
+
+    .dimension-card p {
+      margin: 0;
+      color: #34413c;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .officials,
+    .library,
+    .glossary {
+      padding: 0 24px 18px;
+    }
+
+    .official-head,
+    .library-head,
+    .glossary-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+
+    .official-head h2,
+    .library-head h2,
+    .glossary-head h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      line-height: 1.35;
+    }
+
+    .official-head p,
+    .library-head p,
+    .glossary-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.68;
+    }
+
+    .official-grid,
+    .library-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .official-card {
+      border: 1px solid rgba(104,118,111,0.18);
+      border-radius: 10px;
+      background: #fff;
+      padding: 14px;
+      border-left: 5px solid var(--policy);
+    }
+
+    .official-card h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      line-height: 1.4;
+      color: #1f2d28;
+    }
+
+    .official-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+
+    .official-tag {
+      display: inline-flex;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: #f4f7f5;
+      border: 1px solid rgba(104,118,111,0.16);
+      color: #52605a;
+      font-size: 11px;
+      line-height: 1.3;
+    }
+
+    .official-card p,
+    .official-card li {
+      color: #34413c;
+      font-size: 12.5px;
+      line-height: 1.72;
+    }
+
+    .official-card p {
+      margin: 7px 0;
+    }
+
+    .official-card ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    .official-card a {
+      font-size: 12.5px;
+      font-weight: 650;
+    }
+
+    .library-card {
+      border: 1px solid rgba(104,118,111,0.18);
+      border-radius: 10px;
+      background: #fff;
+      padding: 14px;
+      border-left: 5px solid var(--data);
+    }
+
+    .library-card h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      line-height: 1.4;
+      color: #1f2d28;
+    }
+
+    .library-card p {
+      margin: 7px 0;
+      color: #34413c;
+      font-size: 12.5px;
+      line-height: 1.72;
+    }
+
+    .path-chip {
+      display: inline-flex;
+      max-width: 100%;
+      align-items: center;
+      padding: 4px 7px;
+      border-radius: 7px;
+      background: #f4f7f5;
+      border: 1px solid rgba(104,118,111,0.16);
+      color: #52605a;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 11px;
+      line-height: 1.35;
+      word-break: break-all;
+    }
+
+    .term-card {
+      border: 1px solid rgba(104,118,111,0.18);
+      border-radius: 10px;
+      background: #fff;
+      padding: 14px;
+      border-left: 5px solid var(--teacher);
+    }
+
+    .term-card h3 {
+      margin: 0 0 6px;
+      color: #1f2d28;
+      font-size: 15px;
+      line-height: 1.35;
+    }
+
+    .term-card p {
+      margin: 7px 0;
+      color: #34413c;
+      font-size: 12.5px;
+      line-height: 1.72;
+    }
+
+    .term-type {
+      display: inline-flex;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: #f4f7f5;
+      border: 1px solid rgba(104,118,111,0.16);
+      color: #52605a;
+      font-size: 11px;
+      line-height: 1.3;
+    }
+
+    .side,
+    .detail,
+    .matrix,
+    .full {
+      background: rgba(255,255,255,0.94);
+      border: 1px solid rgba(104,118,111,0.2);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .side,
+    .detail {
+      position: sticky;
+      top: 92px;
+      max-height: calc(100vh - 112px);
+      overflow: auto;
+    }
+
+    .side {
+      padding: 14px;
+    }
+
+    .side h2,
+    .detail h2,
+    .matrix h2,
+    .full h2 {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.3;
+    }
+
+    .side h2 {
+      padding: 4px 4px 12px;
+    }
+
+    .nav {
+      display: grid;
+      gap: 7px;
+    }
+
+    .nav button {
+      width: 100%;
+      text-align: left;
+      border: 1px solid rgba(104,118,111,0.16);
+      background: #fff;
+      border-radius: 9px;
+      padding: 10px 10px 10px 12px;
+      cursor: pointer;
+      color: #2f3d37;
+      font-size: 13px;
+      line-height: 1.4;
+      border-left: 5px solid var(--line);
+    }
+
+    .nav button:hover,
+    .nav button.active {
+      background: #f7fbf9;
+      border-color: rgba(36,95,159,0.3);
+      box-shadow: 0 8px 18px rgba(28,43,37,0.08);
+    }
+
+    .nav button small {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .matrix {
+      overflow: hidden;
+    }
+
+    .matrix-head {
+      padding: 18px 18px 12px;
+      border-bottom: 1px solid rgba(104,118,111,0.16);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: end;
+    }
+
+    .matrix-head p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .search {
+      border: 1px solid rgba(104,118,111,0.24);
+      border-radius: 9px;
+      padding: 10px 12px;
+      width: 230px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search:focus {
+      border-color: rgba(36,95,159,0.55);
+      box-shadow: 0 0 0 3px rgba(36,95,159,0.1);
+    }
+
+    .flow {
+      padding: 18px;
+      overflow: auto;
+    }
+
+    .flow-grid {
+      min-width: 980px;
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr 1.18fr 1.25fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .col-title {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      padding: 10px 10px;
+      border-radius: 9px;
+      background: #eef4f1;
+      border: 1px solid rgba(104,118,111,0.18);
+      font-size: 12px;
+      color: #41504a;
+      font-weight: 720;
+      text-align: center;
+    }
+
+    .theme-row {
+      display: contents;
+    }
+
+    .cell {
+      min-height: 104px;
+      padding: 12px;
+      border: 1px solid rgba(104,118,111,0.16);
+      background: #fff;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.58;
+      color: #34413c;
+      cursor: pointer;
+      position: relative;
+      transition: box-shadow .15s ease, transform .15s ease, border-color .15s ease;
+    }
+
+    .cell:hover,
+    .theme-row.active .cell {
+      border-color: rgba(36,95,159,0.35);
+      box-shadow: 0 12px 24px rgba(27,41,36,0.1);
+    }
+
+    .theme-cell {
+      border-left: 6px solid currentColor;
+    }
+
+    .theme-cell b {
+      display: block;
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    .pill {
+      display: inline-flex;
+      max-width: 100%;
+      align-items: center;
+      margin: 3px 4px 3px 0;
+      padding: 4px 7px;
+      border-radius: 999px;
+      background: #f4f7f5;
+      border: 1px solid rgba(104,118,111,0.16);
+      color: #4b5953;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .detail {
+      padding: 18px;
+    }
+
+    .detail-kicker {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 720;
+    }
+
+    .detail-title {
+      margin: 0 0 10px;
+      font-size: 21px;
+      line-height: 1.28;
+    }
+
+    .detail-section {
+      padding-top: 14px;
+      margin-top: 14px;
+      border-top: 1px solid rgba(104,118,111,0.14);
+    }
+
+    .detail-section h3 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: #26342e;
+    }
+
+    .detail-section p,
+    .detail-section li {
+      font-size: 13px;
+      line-height: 1.72;
+      color: #34413c;
+    }
+
+    .detail-section p {
+      margin: 0 0 8px;
+    }
+
+    .detail-section ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .bridge {
+      padding: 11px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(36,95,159,0.18);
+      background: #f6f9fb;
+      color: #34413c;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .mini-label {
+      display: block;
+      margin: 10px 0 5px;
+      color: #26342e;
+      font-size: 12px;
+      font-weight: 760;
+    }
+
+    .quote {
+      margin: 10px 0;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border-left: 4px solid currentColor;
+      background: #f7faf8;
+      color: #33423c;
+      font-size: 13px;
+      line-height: 1.68;
+    }
+
+    .quote b {
+      color: #1f2d28;
+    }
+
+    .full {
+      margin: 0 24px 28px;
+      padding: 20px;
+    }
+
+    .full-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+
+    .full-head p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      border: 1px solid rgba(104,118,111,0.2);
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px;
+      color: var(--ink);
+      border-left: 6px solid currentColor;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .card p {
+      margin: 8px 0;
+      color: #34413c;
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    .source-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .source-list a {
+      display: block;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(104,118,111,0.18);
+      background: #f9fbfa;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    [data-color="policy"] { color: var(--policy); }
+    [data-color="course"] { color: var(--course); }
+    [data-color="textbook"] { color: var(--textbook); }
+    [data-color="teacher"] { color: var(--teacher); }
+    [data-color="competition"] { color: var(--competition); }
+    [data-color="project"] { color: var(--project); }
+    [data-color="industry"] { color: var(--industry); }
+    [data-color="quality"] { color: var(--quality); }
+    [data-color="data"] { color: var(--data); }
+    [data-color="outcome"] { color: var(--outcome); }
+    [data-color="practice"] { color: var(--danger); }
+
+    .hide { display: none; }
+
+    @media (max-width: 1240px) {
+      .layout {
+        grid-template-columns: 220px minmax(0, 1fr);
+      }
+
+      .detail {
+        grid-column: 1 / -1;
+        position: static;
+        max-height: none;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .topbar,
+      .hero-grid,
+      .framework-head,
+      .official-head,
+      .library-head,
+      .glossary-head,
+      .matrix-head,
+      .full-head {
+        grid-template-columns: 1fr;
+      }
+
+      .dimension-grid,
+      .official-grid,
+      .library-grid,
+      .glossary-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .side {
+        position: static;
+        max-height: none;
+      }
+
+      .cards,
+      .kpis {
+        grid-template-columns: 1fr;
+      }
+
+      .search {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <h1>高职建设需求目标地图</h1>
+        <p>先看高职院校想拿到什么建设成果，再映射政策依据、负责部门、现有产品和可拓展能力。适合做方案前学习、讨论和产品构思。</p>
+      </div>
+      <nav class="actions" aria-label="页面导航">
+        <button class="btn" data-jump="#framework" type="button">三维框架</button>
+        <button class="btn" data-jump="#library" type="button">资料库导航</button>
+        <button class="btn" data-jump="#official" type="button">官方解读库</button>
+        <button class="btn" data-jump="#glossary" type="button">术语说明</button>
+        <button class="btn active" data-jump="#matrix" type="button">目标地图</button>
+        <button class="btn" data-jump="#detail" type="button">当前详情</button>
+        <button class="btn" data-jump="#all" type="button">完整学习版</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="intro">
+          <h2>怎么读这张图</h2>
+          <p>每一行代表一类高职建设目标。横向看，不再只看产品，而是分别看“政策/比赛/申报项目怎么要求”“学校和老师实际卡在哪里”“公司应该怎样组合产品和服务”。如果你刚接触这个领域，先看下方完整学习版；如果你要做方案，先用中间目标地图选出客户今年最关心的结果。</p>
+          <div class="kpis">
+            <div class="kpi"><b>12</b><span>类高职建设目标</span></div>
+            <div class="kpi"><b>16</b><span>项官方资料精读</span></div>
+            <div class="kpi"><b>11</b><span>个高职政策资料夹</span></div>
+            <div class="kpi"><b>40</b><span>个专业术语说明</span></div>
+          </div>
+        </div>
+        <div class="principle">
+          <h2>核心判断</h2>
+          <p>高职方案不能先问“我们有什么产品”，而要先问“学校今年要拿什么结果”。这些结果可能是双高验收、在线精品课程、数字教材、技能大赛获奖、创新创业项目、教师教学能力比赛、课题立项或教学成果奖。产品只是承接路径，目标才是购买理由。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="framework" id="framework">
+      <div class="framework-panel">
+        <div class="framework-head">
+          <div>
+            <h2>三维分析法</h2>
+            <p>同一个建设目标要从三个角度同时看：上层依据决定方向，校方需求决定购买理由，公司方案决定怎么落地。三者互相对应，但分析语言不同。</p>
+          </div>
+          <p class="update-note">以后你只要说“内容更新”，我会按这个三维结构快速补充：先归档资料，再抽取关键句和趋势，再更新网页主题、引用、需求和方案模块。</p>
+        </div>
+        <div class="dimension-grid">
+          <div class="dimension-card">
+            <b>一、政策/比赛/申报解读</b>
+            <p>看文件、赛项和项目指南的目标、趋势、关键词、评价口径和可引用原句。重点回答：为什么现在要做、未来往哪走、哪些句子能写进方案。</p>
+          </div>
+          <div class="dimension-card">
+            <b>二、校方/部门/老师需求</b>
+            <p>站在校领导、教务处、科研处、教师发展中心、二级学院和老师角度，看他们的任务、压力、缺口和想拿到的成果。</p>
+          </div>
+          <div class="dimension-card">
+            <b>三、公司应对方案</b>
+            <p>把现有产品、合作商、自研模块和内容建设服务组合起来，形成可交付、可运行、可评价、可申报、可验收的解决方案。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="library" id="library">
+      <div class="official-panel">
+        <div class="library-head">
+          <div>
+            <h2>高职政策资料库导航</h2>
+            <p>已同步刚整理过的 `01_政策文件/高职政策` 目录。做方案时，先按目标找到资料夹，再进入官方解读、政策索引和文件归类清单。</p>
+          </div>
+          <p class="update-note">本地索引：`01_政策文件/高职政策/README.md` 和 `01_政策文件/高职政策/文件归类清单.md`。</p>
+        </div>
+        <div class="library-grid" id="policyFolders"></div>
+      </div>
+    </section>
+
+    <section class="officials" id="official">
+      <div class="official-panel">
+        <div class="official-head">
+          <div>
+            <h2>重点官方资料解读库</h2>
+            <p>优先整理教育部官网发布的政策文件、赛事方案、申报通知、获奖公告和官方解读。每条都按“官方要点、趋势判断、校方需求、公司入口”整理，方便后续直接转成方案页。</p>
+          </div>
+          <p class="update-note">说明：这里做详细结构化整理和短句摘录，保留原文链接；不把整篇官网原文照搬进网页。</p>
+        </div>
+        <div class="official-grid" id="officialDocs"></div>
+      </div>
+    </section>
+
+    <section class="glossary" id="glossary">
+      <div class="official-panel">
+        <div class="glossary-head">
+          <div>
+            <h2>专业术语说明</h2>
+            <p>把高职方案里容易让外行卡住的词统一解释。后续新增政策、比赛、申报项目或产品资料时，如果出现新词，也会补到这里。</p>
+          </div>
+          <p class="update-note">阅读建议：先看术语说明，再看目标地图。做 PPT 时，这些解释可以转成客户友好的口径。</p>
+        </div>
+        <div class="glossary-grid" id="glossaryTerms"></div>
+      </div>
+    </section>
+
+    <section class="layout">
+      <aside class="side">
+        <h2>目标主题</h2>
+        <div class="nav" id="nav"></div>
+      </aside>
+
+      <main class="matrix" id="matrix">
+        <div class="matrix-head">
+          <div>
+            <h2>目标到产品的建设地图</h2>
+            <p>横向按“三维分析法”阅读：先看依据和趋势，再看校方真实需求，最后看公司应对方案。点击任意格子查看右侧详细说明。</p>
+          </div>
+          <input class="search" id="search" type="search" placeholder="搜索：双高、比赛、课题、十五五、就业、思政、AI、诊改...">
+        </div>
+        <div class="flow">
+          <div class="flow-grid" id="flowGrid">
+            <div class="col-title">目标场景</div>
+            <div class="col-title">政策/比赛/申报解读</div>
+            <div class="col-title">校方/部门/老师需求</div>
+            <div class="col-title">公司应对方案</div>
+          </div>
+        </div>
+      </main>
+
+      <aside class="detail" id="detail">
+        <p class="detail-kicker" id="detailKicker">当前选中</p>
+        <h2 class="detail-title" id="detailTitle"></h2>
+        <div id="detailBody"></div>
+      </aside>
+    </section>
+
+    <section class="full" id="all">
+      <div class="full-head">
+        <div>
+          <h2>完整学习版</h2>
+          <p>这里把每个目标主题完整展开。每条摘录都和出处放在一起，并和本地政策资料库、校方需求、公司方案形成对应关系。</p>
+        </div>
+      </div>
+      <div class="cards" id="cards"></div>
+    </section>
+  </div>
+
+  <script>
+    const policyFolders = [
+      {
+        title: "宏观政策与教育强国",
+        path: "01_政策文件/高职政策/宏观政策与教育强国/",
+        use: "用于政策背景、教育强国、教育现代化、年度会议、趋势判断。",
+        scenario: "适合放在 PPT 的政策背景、建设必要性、宏观趋势页。",
+        next: "后续可精读教育强国、全国教育大会和年度工作会议材料。"
+      },
+      {
+        title: "双高校建设",
+        path: "01_政策文件/高职政策/双高校建设/",
+        use: "用于第二期“双高计划”、标准框架、专业群建设和绩效评价。",
+        scenario: "适合做双高方案、专业群方案、指标对标和验收佐证。",
+        next: "优先精读第二期双高标准框架，拆成指标、任务、证据和产品模块。"
+      },
+      {
+        title: "课程建设",
+        path: "01_政策文件/高职政策/课程建设/",
+        use: "用于在线精品课程、样板课、课程运行、动态更新和申报材料。",
+        scenario: "适合教务处课程建设、课程资源运营、AI 课程和课程申报。",
+        next: "已整理在线精品课程与课程运行服务，可继续补省级/校级课程项目。"
+      },
+      {
+        title: "数字化与智慧教育",
+        path: "01_政策文件/高职政策/数字化与智慧教育/",
+        use: "用于高职专属数字化、智慧教育、AI 教学和数据治理。",
+        scenario: "适合 AI 课程、教学数据看板、平台集成和智慧教学方案。",
+        next: "当前作为高职专属预留入口；通用资料仍在通用政策/教育数字化。"
+      },
+      {
+        title: "产教融合与专业群",
+        path: "01_政策文件/高职政策/产教融合与专业群/",
+        use: "用于市域产教联合体、产业学院、校企合作、专业群和岗位能力。",
+        scenario: "适合企业案例库、岗位任务库、现场工程师、产业学院方案。",
+        next: "后续可补企业真实项目、产业导师、实践基地和联合体案例。"
+      },
+      {
+        title: "竞赛课题与成果申报",
+        path: "01_政策文件/高职政策/竞赛课题与成果申报/",
+        use: "用于学生技能赛、创新创业赛、教师教学能力比赛、课题和成果奖。",
+        scenario: "适合目标导向方案、备赛训练营、课题申报、成果奖孵化。",
+        next: "重点文件是“重点官方政策赛事项目解读库”，后续内容更新优先进入这里。"
+      },
+      {
+        title: "十五五规划",
+        path: "01_政策文件/高职政策/十五五规划/",
+        use: "用于中长期规划、未来项目储备和高职发展趋势。",
+        scenario: "适合做方案愿景、三年建设计划、项目储备和未来拓展页。",
+        next: "后续需要把十五五文件拆成高职建设机会和产品路线。"
+      },
+      {
+        title: "职业教育综合政策与题库",
+        path: "01_政策文件/高职政策/职业教育综合政策与题库/",
+        use: "用于职业教育基础政策、题库、政策汇编、会议和活动材料。",
+        scenario: "适合内部学习、政策常识、方案背景素材，不优先直接引用题库。",
+        next: "正式方案引用仍优先用教育部原文和官方解读库。"
+      },
+      {
+        title: "就业与产业工人",
+        path: "01_政策文件/高职政策/就业与产业工人/",
+        use: "用于就业优先、产业工人队伍建设、高技能人才培养。",
+        scenario: "适合技能人才培养、服务就业、产教融合和产业人才方案。",
+        next: "可与专业群、产教融合、技能大赛和现场工程师专项联动。"
+      },
+      {
+        title: "质量评价与学生发展",
+        path: "01_政策文件/高职政策/质量评价与学生发展/",
+        use: "用于教育评价改革、奖助学金、助学贷款和学生发展支持。",
+        scenario: "适合质量诊改、学生评价、学习支持、数据分析和育人成效。",
+        next: "后续可提炼成评价指标、诊改报告和学生成长数据模块。"
+      },
+      {
+        title: "思政与课程思政",
+        path: "01_政策文件/高职政策/思政与课程思政/",
+        use: "用于思政课程、课程思政、说课研讨和教师教学能力比赛。",
+        scenario: "适合课程建设、教师比赛、教学设计、课程思政案例包装。",
+        next: "后续可与教学能力比赛课例、在线精品课程和教材案例打通。"
+      }
+    ];
+
+    const glossaryTerms = [
+      {
+        term: "双高计划",
+        type: "重点项目",
+        explain: "中国特色高水平高职学校和专业建设计划。可以理解为国家支持高职院校建设高水平学校和高水平专业群的重点工程。",
+        use: "方案里常用于政策背景、建设目标、指标对标和验收佐证。"
+      },
+      {
+        term: "第二期“双高计划”",
+        type: "重点项目",
+        explain: "面向 2025-2029 年的新一轮双高建设。相比单纯评学校基础，更强调服务产业、支撑区域发展和形成标志性成果。",
+        use: "适合引出专业群、金课程、金教材、金教师、金基地和成果台账。"
+      },
+      {
+        term: "五金建设",
+        type: "建设框架",
+        explain: "高职建设中常说的五类高质量要素：金专业、金课程、金教材、金教师、金基地。",
+        use: "可以作为方案总架构，把课程、教材、师资、实训和评价组合起来。"
+      },
+      {
+        term: "金专业",
+        type: "五金",
+        explain: "不是简单的热门专业，而是面向区域产业、岗位需求和学校优势建设的高水平专业或专业群。",
+        use: "对应专业群诊断、岗位能力图谱、人才培养方案对标。"
+      },
+      {
+        term: "金课程",
+        type: "五金",
+        explain: "贴近岗位任务、教学效果好、资源完整、能持续运行并有数据证明的高质量课程。",
+        use: "对应在线精品课程、AI 课程、课程运营和运行报告。"
+      },
+      {
+        term: "金教材",
+        type: "五金",
+        explain: "高质量职业教育教材，强调校企共建、任务驱动、形态多样、能服务真实教学，不是封面漂亮的教材。",
+        use: "对应文轩数字教材、教材审核、版权管理和教材应用数据。"
+      },
+      {
+        term: "金教师",
+        type: "五金",
+        explain: "高水平教师和教学团队，通常强调双师素质、企业实践、教学创新、数字素养和比赛成果。",
+        use: "对应教师 AI 工作坊、教学能力比赛、教学案例库。"
+      },
+      {
+        term: "金基地",
+        type: "五金",
+        explain: "高质量实训基地，重点是让学生在接近真实工作场景中训练，而不是只有设备陈列。",
+        use: "对应虚拟仿真、实训过程管理、企业项目进实训。"
+      },
+      {
+        term: "专业群",
+        type: "专业建设",
+        explain: "围绕同一产业链、岗位群或技术领域，把多个相关专业组合起来共同建设，而不是每个专业各做各的。",
+        use: "对应双高建设、产业对接、课程体系和专业群资源库。"
+      },
+      {
+        term: "专业教学标准",
+        type: "专业建设",
+        explain: "国家对某个职业教育专业的基本教学要求，通常涉及培养目标、课程设置、实习实训、师资和质量评价。",
+        use: "对应人才培养方案诊断、课程体系重构和质量保障材料。"
+      },
+      {
+        term: "人才培养方案",
+        type: "教学管理",
+        explain: "学校说明一个专业如何培养学生的核心文件，包括培养目标、课程体系、学时安排、实践教学和毕业要求。",
+        use: "对应专业建设、课程建设、教学标准对标。"
+      },
+      {
+        term: "课程体系",
+        type: "课程建设",
+        explain: "不是单门课，而是一组课程如何按能力成长顺序组合起来，让学生从基础到综合应用逐步达成培养目标。",
+        use: "对应专业群建设、课程资源规划和人才培养方案优化。"
+      },
+      {
+        term: "在线精品课程",
+        type: "课程建设",
+        explain: "不是把课件放到网上，而是课程要真实运行，有视频、资料、作业、考试、讨论、答疑、数据和持续更新。",
+        use: "对应课程平台、课程运营、运行证据和申报材料。"
+      },
+      {
+        term: "课程运营",
+        type: "课程建设",
+        explain: "课程上线后持续维护、更新资源、组织学习活动、跟踪数据、形成报告的工作。",
+        use: "解决“课建完没人用、没人维护、没数据”的问题。"
+      },
+      {
+        term: "数字教材",
+        type: "教材建设",
+        explain: "不是 PDF 电子书，而是能嵌入视频、题库、交互任务、学习记录和资源链接的新型教材。",
+        use: "对应文轩数字教材、课程平台、练测数据和教材应用报告。"
+      },
+      {
+        term: "活页式教材",
+        type: "教材建设",
+        explain: "可以按项目、任务、模块灵活组合和更新的教材，更适合职业教育快速变化的岗位内容。",
+        use: "适合企业项目进课程、任务式学习和金教材建设。"
+      },
+      {
+        term: "工作手册式教材",
+        type: "教材建设",
+        explain: "像企业实际工作流程手册一样组织内容，学生按步骤完成任务，而不是只读知识点。",
+        use: "适合岗位任务、实训项目和企业案例课程。"
+      },
+      {
+        term: "双元开发",
+        type: "教材建设",
+        explain: "学校和企业共同开发课程或教材。学校保证教学规律，企业提供真实岗位、真实任务和真实标准。",
+        use: "常用于金教材、产教融合、现场工程师和岗位任务库。"
+      },
+      {
+        term: "产教融合",
+        type: "产教融合",
+        explain: "产业和教育协同培养人才。简单说，就是企业不能只招聘毕业生，也要参与专业、课程、教材、实训和评价。",
+        use: "对应产业案例库、岗位任务库、企业导师和产教融合项目。"
+      },
+      {
+        term: "市域产教联合体",
+        type: "产教融合",
+        explain: "在一个城市或区域内，把政府、园区、行业、企业和学校组织起来，共同培养人才、建设实训基地和服务产业。",
+        use: "对应联合体申报、产业学院、校企合作和专业群建设。"
+      },
+      {
+        term: "产业学院",
+        type: "产教融合",
+        explain: "学校与行业企业围绕某个产业方向共建的人才培养平台，通常承担课程、实训、项目和就业合作。",
+        use: "适合把企业资源转成课程、教材、实训和成果材料。"
+      },
+      {
+        term: "现场工程师",
+        type: "产教融合",
+        explain: "面向生产一线、工程现场和技术服务场景培养的复合型技术技能人才，强调校企联合培养。",
+        use: "对应现场工程师专项、企业岗位任务、真实项目课程。"
+      },
+      {
+        term: "岗课赛证",
+        type: "职教方法",
+        explain: "岗位、课程、比赛、证书四类要求互相融合。岗位决定能力，课程负责教学，比赛检验水平，证书证明能力。",
+        use: "适合课程体系、技能比赛、职业证书和评价设计。"
+      },
+      {
+        term: "以赛促学 / 以赛促教",
+        type: "比赛机制",
+        explain: "用比赛倒逼学生训练真实能力，也倒逼老师改进课程、教材、实训和评价方式。",
+        use: "对应学生技能赛、创新创业赛、教学能力比赛和成果转化。"
+      },
+      {
+        term: "教师教学能力比赛",
+        type: "教师发展",
+        explain: "不是单纯比老师讲课，而是看教师团队的教学设计、课堂实施、学习评价、课程思政、数字化应用和反思改进。",
+        use: "对应参赛课例共创、课堂实录、实施报告和答辩材料。"
+      },
+      {
+        term: "双师型教师",
+        type: "教师发展",
+        explain: "既懂教学又懂行业实践的教师。不是有两个证就够，更强调真实产业经验和教学转化能力。",
+        use: "对应教师培训、企业实践、教学能力比赛和师资成果。"
+      },
+      {
+        term: "课程思政",
+        type: "课程建设",
+        explain: "不是额外加一节思政课，而是在专业课程教学中自然融入职业精神、工匠精神、责任意识和价值引导。",
+        use: "对应教学能力比赛、课程设计、教材案例和课堂活动。"
+      },
+      {
+        term: "质量诊改",
+        type: "质量评价",
+        explain: "教学质量的诊断和改进。先用数据发现问题，再调整课程、资源、题目、教学方法和管理流程。",
+        use: "对应园丁邦、小帆、学堂在线数据、质量看板和诊改报告。"
+      },
+      {
+        term: "佐证材料",
+        type: "成果验收",
+        explain: "证明项目真的做了、真的用了、真的有效的材料，例如截图、数据报表、获奖证书、培训记录、案例和报告。",
+        use: "对应双高验收、课程申报、课题结题、成果奖申报。"
+      },
+      {
+        term: "标志性成果",
+        type: "成果建设",
+        explain: "学校能拿出来展示、申报、宣传和验收的代表性成果，比如获奖、入选课程、教材出版、成果奖、典型案例。",
+        use: "对应目标导向方案、成果台账和方案价值页。"
+      },
+      {
+        term: "成果转化",
+        type: "成果建设",
+        explain: "把比赛、课题、项目建设中形成的东西继续用于课程、教材、专业群、招生宣传或社会服务。",
+        use: "避免“比赛结束就结束、项目验收就封存”。"
+      },
+      {
+        term: "教学成果奖",
+        type: "成果申报",
+        explain: "奖励长期教育教学改革实践形成的成果，通常要求有创新做法、应用成效、推广价值和证明材料。",
+        use: "对应成果奖孵化、成果报告、推广证明和汇报 PPT。"
+      },
+      {
+        term: "课题立项 / 结题",
+        type: "课题项目",
+        explain: "立项是项目获得批准开始研究；结题是证明研究任务完成并形成成果。关键是从开始就设计证据链。",
+        use: "对应申报书、任务书、中期材料、结题报告和数据证据。"
+      },
+      {
+        term: "数据治理",
+        type: "数字化",
+        explain: "把学校不同系统里的数据管清楚、连起来、用起来，避免数据分散、口径不一致和无法分析。",
+        use: "对应教学质量看板、课程运行分析和数据中台。"
+      },
+      {
+        term: "教育数据中台",
+        type: "数字化",
+        explain: "把多个系统的数据汇聚、清洗、统一管理后，再提供给业务看板、分析报告和应用系统使用的基础平台。",
+        use: "适合多系统并存、数据要汇总分析的学校。"
+      },
+      {
+        term: "统一身份认证",
+        type: "数字化",
+        explain: "师生用同一套账号登录多个系统，减少重复注册和管理成本，也方便权限和数据统一。",
+        use: "对应平台集成、数据治理和信息化管理。"
+      },
+      {
+        term: "资源目录",
+        type: "数字化",
+        explain: "把学校已有课程、教材、题库、案例、视频等资源登记成清单，知道有什么、在哪、谁负责、能不能用。",
+        use: "对应资源治理、内容建设和课程资源中心。"
+      },
+      {
+        term: "AI 合规",
+        type: "数字化",
+        explain: "学校使用 AI 时要考虑数据安全、隐私、版权、内容真实性、伦理和使用边界，不是想用就随便用。",
+        use: "对应 AI 应用规范、教师培训和平台治理。"
+      },
+      {
+        term: "虚拟仿真",
+        type: "实训建设",
+        explain: "用数字技术模拟真实设备、生产环境或工作流程，让学生在安全、可重复、低成本的环境里训练。",
+        use: "适合高成本、高风险、难复现的实训场景。"
+      },
+      {
+        term: "数字孪生",
+        type: "实训建设",
+        explain: "把真实设备、产线或场景在数字空间里做一个可观察、可模拟、可分析的对应模型。",
+        use: "适合智能制造、智慧工厂、虚拟实训和数据化管理场景。"
+      }
+    ];
+
+    const officialDocs = [
+      {
+        title: "教育部关于深化职业教育教学关键要素改革的意见",
+        date: "2026-02-06",
+        type: "重点政策",
+        url: "https://www.moe.gov.cn/srcsite/A07/zcs_zhgg/202602/t20260212_1428773.html",
+        focus: "把专业、课程、教材、教师、实习实训作为职业教育人才培养的底层工程，要求从单一知识传授转向综合能力提升。",
+        trend: "高职建设会从单点买平台转向五大教学要素联动，专业调整、课程组合、教材形态、教师能力和实训场景要共同服务产业岗位。",
+        quote: "需求牵引、集群推进、联动改革、标准引领。",
+        school: "校领导和教务处需要把政策大目标拆成部门任务；二级学院需要把专业、课程、教材和实训做成一个闭环；老师需要知道自己负责哪部分材料和成果。",
+        company: "做政策对标表、五要素建设包、专业群能力图谱、课程教材资源建设、教师工作坊和成果佐证台账。"
+      },
+      {
+        title: "教育部等五部门《“人工智能+教育”行动计划》",
+        date: "2026-04-08",
+        type: "AI+教育",
+        url: "https://www.moe.gov.cn/srcsite/A16/s3342/202604/t20260410_1433240.html",
+        focus: "把人工智能作为教育变革引擎，强调育人为本、素养为先、应用导向、智能向善，推动 AI 融入教育全要素、全过程、全场景。",
+        trend: "AI 将从演示工具转向学校教育、教师发展、教育治理和人才培养的基础能力，未来项目会更重视应用场景、数据安全和可复制案例。",
+        quote: "育人为本、素养为先、应用导向、智能向善。",
+        school: "信息化部门担心安全合规，教务处关心 AI 是否进入课程和评价，教师关心备课、作业、答疑和课堂活动怎么真正提效。",
+        company: "把 AI 课程、AI 备课、智能评价、教师培训、AI 合规规范和示范课案例打包，形成可试点、可复制的 AI 应用场景。"
+      },
+      {
+        title: "教育部等九部门关于加快推进教育数字化的意见",
+        date: "2025-04-15",
+        type: "教育数字化",
+        url: "https://www.moe.gov.cn/srcsite/A01/s7048/202504/t20250416_1187476.html",
+        focus: "以教育数字化支撑教育强国，强调应用导向、治理为基、联结为先、内容为本、合作为要，聚焦集成化、智能化、国际化。",
+        trend: "学校数字化建设会从系统堆叠转向资源、数据、身份、平台和应用场景的一体化治理。",
+        quote: "应用导向、治理为基。",
+        school: "学校常见问题是系统多、数据散、资源找不到、账号不统一，教务处难以用数据判断课程和教学效果。",
+        company: "提供课程平台、数字教材、评价数据、资源目录、数据治理和 AI 合规服务，把多个产品接成教学应用闭环。"
+      },
+      {
+        title: "教育部办公厅数字化赋能教师发展行动",
+        date: "2025-07-04",
+        type: "教师发展",
+        url: "https://www.moe.gov.cn/srcsite/A10/s7034/202507/t20250704_1196586.html",
+        focus: "把教师数字素养作为教师队伍建设关键，强调数字技术和人工智能融合创新应用。",
+        trend: "教师培训将从泛泛讲工具转向围绕真实课程、真实课堂、真实评价的能力提升和案例沉淀。",
+        quote: "以提高教师数字素养为关键。",
+        school: "教师发展中心要组织培训，但老师更需要能直接用于课程建设、比赛、申报和课堂改进的方法。",
+        company: "设计教师 AI 工作坊、参赛课例共创、AI 教学案例库、教师能力测评和数字素养培训证据包。"
+      },
+      {
+        title: "2025年世界职业院校技能大赛实施方案",
+        date: "2025-06-11",
+        type: "学生技能赛",
+        url: "https://www.moe.gov.cn/srcsite/A07/s7055/202506/t20250617_1194543.html",
+        focus: "大赛以产业需求和综合育人为牵引，设置 42 个赛道，实行初赛、复赛、总决赛三级赛制，强调真问题、真场景、真技能。",
+        trend: "技能竞赛将更强调产业赛道、真实项目、团队协作、创新创意和国际化展示，比赛成果要反哺专业建设和教学改革。",
+        quote: "技炫青春 能创未来。",
+        school: "二级学院和指导教师需要赛项拆解、项目训练、评分理解、作品迭代、现场讲解和成果转化。",
+        company: "做赛项资源库、备赛训练营、模拟评审、项目展示材料、技能训练记录和获奖成果转化包。"
+      },
+      {
+        title: "2025年世界职业院校技能大赛获奖名单通知",
+        date: "2026-03-20",
+        type: "获奖公告",
+        url: "https://www.moe.gov.cn/srcsite/A07/zcs_yxds/s3069/202603/t20260331_1432573.html",
+        focus: "公布 2025 年大赛获奖名单，并要求学校总结经验、推进成果转化和应用，发挥大赛对高技能人才培养的引领作用。",
+        trend: "获奖不再只是荣誉证书，还要转化为课程案例、教材内容、招生宣传、专业群成果和教学改革证据。",
+        quote: "推进成果转化和应用。",
+        school: "学校需要把获奖项目整理成可展示、可推广、可验收的成果材料，而不是比赛结束后资料散落。",
+        company: "提供获奖成果包装、案例写作、课程转化、教材案例转化、宣传页和专业群成果佐证。"
+      },
+      {
+        title: "中国国际大学生创新大赛（2025）通知",
+        date: "2025-04-29",
+        type: "创新创业赛",
+        url: "https://www.moe.gov.cn/srcsite/A08/s5672/202505/t20250509_1189810.html",
+        focus: "大赛定位为教育、科技、人才一体推进实践平台，强调创新创业教育贯穿教育活动全过程。",
+        trend: "创新创业项目会从校园活动转向真实产业问题、项目式教学、成果转化和青年创新能力培养。",
+        quote: "我敢闯，我会创。",
+        school: "创新创业学院、团委和二级学院需要项目挖掘、商业计划书、路演训练、视频材料和项目落地资源。",
+        company: "做创新创业项目孵化、项目式课程、商业计划书辅导、路演 PPT、答辩稿和资源对接材料。"
+      },
+      {
+        title: "职业院校技能大赛教学能力比赛获奖公告",
+        date: "2024-04-23",
+        type: "教师比赛",
+        url: "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A07/202404/t20240423_1127077.html",
+        focus: "公告强调发挥赛事风向标作用，服务职业教育国家教学标准、课程思政、教学改革和双师型教师队伍建设。",
+        trend: "教师比赛会更强调团队化、标准化、数字化和证据化，参赛课例要能体现课程改革和教学成效。",
+        quote: "发挥赛事风向标作用。",
+        school: "教师会教但未必会按比赛逻辑呈现，缺教学设计、实施报告、课堂实录、评价数据和答辩表达。",
+        company: "做教学能力比赛训练营、参赛课例打磨、课堂实录脚本、教学实施报告和优秀课例库。"
+      },
+      {
+        title: "2025年度教育部人文社会科学研究一般项目申报通知",
+        date: "2025-02-21",
+        type: "课题申报",
+        url: "https://www.moe.gov.cn/s78/A13/tongzhi/202502/t20250221_1179941.html",
+        focus: "申报不设统一课题指南，申请人要基于研究基础自主凝练课题，学科范围包含教育学、管理学、心理学等。",
+        trend: "高职实践项目要更早转化为研究问题，AI 教学、数字教材、产教融合、质量评价都可以成为研究切口。",
+        quote: "自主拟定研究课题。",
+        school: "科研处和老师常见难点是实践有了，但题目、框架、研究方法、数据证据和预期成果不清晰。",
+        company: "做课题选题库、申报书框架、研究路径设计、数据证据采集和结题成果规划。"
+      },
+      {
+        title: "职业教育现场工程师专项培养计划",
+        date: "2022-10-09",
+        type: "专项项目",
+        url: "https://www.moe.gov.cn/srcsite/A07/s7055/202211/t20221104_932353.html",
+        focus: "面向先进制造业和战略性新兴产业，依托中国特色学徒制培养现场工程师，强调校企联合制定方案、联合申报。",
+        trend: "产教融合将从一般合作协议转向岗位需求、培养方案、企业导师、真实任务和专项申报的深度绑定。",
+        quote: "校企联合制定方案。",
+        school: "产教融合处和二级学院需要企业岗位、培养方案、课程资源、导师机制和申报材料。",
+        company: "整合企业资源，建设岗位任务库、现场工程师课程包、企业项目案例和联合申报材料。"
+      },
+      {
+        title: "国家级教学成果奖评审工作通知",
+        date: "2022-09-08",
+        type: "成果奖",
+        url: "https://www.moe.gov.cn/srcsite/A10/s7058/202209/t20220919_662794.html",
+        focus: "国家级教学成果奖包括基础教育、职业教育、高等教育等类别，强调教育教学研究和实践成果。",
+        trend: "教学成果奖要求长期实践、创新做法、应用成效和推广价值，不能等评奖前临时拼材料。",
+        quote: "职业教育类别。",
+        school: "教务处和二级学院需要把课程、教材、比赛、评价和项目建设提前组织成成果逻辑。",
+        company: "做成果奖孵化、成果名称提炼、创新点梳理、应用效果数据、推广证明和汇报 PPT。"
+      },
+      {
+        title: "2023年职业教育国家在线精品课程遴选通知",
+        date: "2023-12-28",
+        type: "课程申报",
+        url: "https://www.moe.gov.cn/srcsite/A07/moe_953/202312/t20231229_1096646.html",
+        focus: "以提升职业学校关键办学能力为核心，遴选课程内容精品、教师水平精湛、教学效果精准的在线精品课程。",
+        trend: "在线精品课程会从资源建设转向课程真实运行、持续更新、数据证明和国家、省、校三级培育机制。",
+        quote: "课程内容精品。",
+        school: "课程团队需要真实开课、资源更新、作业考试、讨论答疑、运行数据和申报材料。",
+        company: "做样板课策划、课程资源加工、课程运营、运行证据采集、课程介绍视频和申报书。"
+      },
+      {
+        title: "758项新版职业教育专业教学标准发布",
+        date: "2025-02-11",
+        type: "专业标准",
+        url: "https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202502/t20250211_1178746.html",
+        focus: "教育部发布 758 项新修制订职业教育专业教学标准，覆盖中职、高职专科和职业本科相关专业。",
+        trend: "人才培养方案、课程体系、教材资源、实习实训和质量评价会更强调按国家专业教学标准对标。",
+        quote: "758项新标准。",
+        school: "教务处和专业群负责人需要把人才培养方案、课程标准、教材资源和评价方式逐项对标。",
+        company: "做专业标准对标、人才培养方案诊断、课程体系重构、岗位能力图谱和质量保障材料。"
+      },
+      {
+        title: "市域产教联合体建设通知",
+        date: "2023-04-20",
+        type: "产教融合",
+        url: "https://www.moe.gov.cn/srcsite/A07/s7055/202304/t20230421_1056642.html",
+        focus: "以产业园区为基础，打造政府、行业、企业、学校协同的市域产教联合体，兼具人才培养、创新创业和产业服务功能。",
+        trend: "产教融合会从校企合作项目转向城市、园区、产业链和专业群协同建设。",
+        quote: "以教促产、以产助教。",
+        school: "产教融合处需要联合体申报、企业参与、产业项目进课程、实习实训和教师实践安排。",
+        company: "做产业案例库、岗位任务库、企业导师库、联合体材料、课程教材开发和产教融合成果包装。"
+      },
+      {
+        title: "职业院校教材管理办法",
+        date: "2020-01-07",
+        type: "教材管理",
+        url: "https://www.moe.gov.cn/srcsite/A26/moe_714/202001/t20200107_414578.html",
+        focus: "规范职业院校教材规划、编写、审核、选用和监督，强调教材建设的政治性、科学性、适用性和管理责任。",
+        trend: "数字教材和金教材建设不能只讲形式，还要有审核流程、版权边界、选用机制和教学应用证明。",
+        quote: "教材建设、审核、选用。",
+        school: "教务处教材管理口、教材委员会和课程团队需要解决教材合规、内容更新、版权和应用数据问题。",
+        company: "联合文轩做数字教材、内容加工、教材审核流程、版权管理、应用数据和教材成果申报。"
+      },
+      {
+        title: "职业教育数字化工作进展情况",
+        date: "2023-02-09",
+        type: "职教数字化",
+        url: "https://www.moe.gov.cn/jyb_xwfb/xw_fbh/moe_2606/2023/cfh_0209/cailiao/202302/t20230209_1043114.html",
+        focus: "职业教育数字化强调优质平台、海量资源、数据系统、基础条件和数字应用协同推进。",
+        trend: "职业教育数字化会更重视资源规范管理、数据对接、平台应用和数字化转型试点经验。",
+        quote: "搭建优质平台。",
+        school: "学校需要把资源、平台、数据和应用场景统一起来，避免只建平台、不用平台、数据不可用。",
+        company: "整合学堂在线、文轩、园丁邦、小帆等数据和资源，形成课程运行、教材应用、评价分析和数据看板。"
+      }
+    ];
+
+    const themes = [
+      {
+        id: "key-elements",
+        color: "policy",
+        title: "教学关键要素改革",
+        short: "把专业、课程、教材、教师、实训连成体系",
+        plain: [
+          "“教学关键要素”可以理解为学校教学工作的几个核心零件：专业决定培养什么人，课程决定学生学什么，教材决定内容怎么呈现，教师决定怎么教，实习实训决定学生在哪里练、练到什么程度。",
+          "政策要求的不是单独买一个平台，而是把这些零件连成一套能运转的教学体系。只做资源没有专业目标，资源容易散；只做平台没有教师培训和评价数据，平台容易闲置。"
+        ],
+        goals: [
+          "专业要对接产业岗位",
+          "课程要更新并形成课程体系",
+          "教材要项目化、数字化、可应用",
+          "教师要能用新技术和真实项目教学",
+          "实习实训要接近真实工作场景"
+        ],
+        departments: ["校领导", "教务处", "二级学院/专业群负责人", "教师发展中心", "产教融合处"],
+        products: ["学堂在线：课程与 AI 教学", "文轩：教材与内容成果", "园丁邦/小帆：评价数据", "我方：政策拆解、内容建设、成果包装"],
+        opportunities: [
+          "政策对标助手：把政策条文翻译成建设任务、产品模块和验收成果",
+          "专业群诊断：判断专业是否贴合产业岗位",
+          "岗位能力图谱：把企业岗位要求拆成学生应具备的能力",
+          "成果管理台账：把建设过程变成可验收材料"
+        ],
+        quotes: [
+          { text: "“专业、课程、教材、教师、实习实训等教学关键要素改革”。", source: "教育部《深化职业教育教学关键要素改革的意见》", url: "https://www.moe.gov.cn/srcsite/A07/zcs_zhgg/202602/t20260212_1428773.html" },
+          { text: "“需求牵引、集群推进、联动改革、标准引领”。", source: "教育部职业教育与成人教育司负责人答记者问", url: "https://www.moe.gov.cn/jyb_xwfb/s271/202602/t20260212_1428781.html" }
+        ]
+      },
+      {
+        id: "double-high",
+        color: "policy",
+        title: "第二期“双高计划”和“五金”建设",
+        short: "高职重点建设工程，强调服务产业和标志性成果",
+        plain: [
+          "“双高计划”是国家推动高水平高职学校和高水平专业群建设的重要项目。可以把它理解为高职院校的重点建设赛道。",
+          "“五金”是高职建设里的常用说法：金专业指高水平专业或专业群；金课程指贴近岗位、融合数字技术、教学效果好的课程；金教材指校企共建、形态多样、能支撑教学的新型教材；金教师指高水平双师型教师和教学团队；金基地指真实、开放、融合的实训基地。"
+        ],
+        goals: [
+          "专业群对接区域产业",
+          "课程对接岗位并融入数字技术",
+          "教材校企共同开发，形态多样",
+          "教师具备教学创新和企业实践能力",
+          "实训基地真实、开放、融合"
+        ],
+        departments: ["双高办/发展规划处", "教务处", "二级学院", "产教融合处", "质量办"],
+        products: ["学堂在线：金课程与 AI 课程", "文轩：金教材与数字教材", "园丁邦/小帆：评价数据", "我方：双高佐证、运行报告、成果材料"],
+        opportunities: [
+          "虚拟仿真实训：补金基地短板",
+          "专业群能力图谱：帮助专业群对接产业岗位",
+          "产业案例库：让课程有真实工作任务",
+          "双高成果台账：按指标整理佐证材料"
+        ],
+        quotes: [
+          { text: "“打造‘对接岗位、数智融合’的金课程”。", source: "本地政策文件《第二期“双高计划”标准框架.pdf》" },
+          { text: "“基于专业数字资源，开发生动形象、互动性强的数字教材”。", source: "本地政策文件《第二期“双高计划”标准框架.pdf》" },
+          { text: "“利用 5G+、人工智能、大数据、数字孪生、虚拟现实、增强现实等数字技术”。", source: "本地政策文件《第二期“双高计划”标准框架.pdf》" }
+        ]
+      },
+      {
+        id: "online-course",
+        color: "course",
+        title: "在线精品课程与课程运营",
+        short: "课程不是资源包，要真实运行、持续更新、可申报",
+        plain: [
+          "“在线精品课程”不是把课件、视频放到网上就算完成。它要求课程真的进入教学过程，学生要学习，老师要组织讨论、作业、考试和答疑，平台要留下运行数据，课程还要持续更新。",
+          "“在线”强调平台承载和学习过程记录；“精品”强调课程内容质量、教师水平和教学效果；“课程运营”强调课程上线后还要维护、更新资源、跟踪学习数据、形成运行报告。"
+        ],
+        goals: [
+          "课程纳入人才培养方案",
+          "完成在线或混合式教学实践",
+          "有作业、考试、答疑、讨论等完整活动",
+          "课程资源持续更新",
+          "具备国家、省、校级在线精品课程申报基础"
+        ],
+        departments: ["教务处课程建设口", "二级学院", "课程负责人", "信息化部门", "质量办"],
+        products: ["学堂在线：课程平台、AI 课程、运行数据", "园丁邦/小帆：作业考试评价", "我方：样板课策划、资源加工、运行报告、申报材料"],
+        opportunities: [
+          "在线精品课程申报服务：准备申报书、课程介绍、教学设计和佐证材料",
+          "课程年度更新服务：解决课程建完没人维护的问题",
+          "课程运行证据采集：把学习、作业、考试、讨论数据整理成报告",
+          "课程质量诊断报告：帮助教务处判断课程是否真正产生效果"
+        ],
+        quotes: [
+          { text: "“建设一批课程内容精品、教师水平精湛、教学效果精准的职业教育在线精品课程”。", source: "教育部办公厅关于开展2023年职业教育国家在线精品课程遴选工作的通知", url: "https://www.moe.gov.cn/srcsite/A07/moe_953/202312/t20231229_1096646.html" },
+          { text: "课程教学活动要完整，提供在线测试、作业、考试、答疑、讨论等功能并有效实施。", source: "教育部办公厅关于开展2022年职业教育国家在线精品课程遴选工作的通知", url: "https://www.moe.gov.cn/srcsite/A07/moe_953/202208/t20220809_651731.html" },
+          { text: "入选课程将统一接入国家职业教育智慧教育平台。", source: "教育部官网报道《今年遴选千门左右职业教育国家在线精品课程》", url: "https://www.moe.gov.cn/jyb_xwfb/s5147/202208/t20220812_652280.html" }
+        ]
+      },
+      {
+        id: "textbook",
+        color: "textbook",
+        title: "金教材与数字教材",
+        short: "教材要能学、能练、能评、能更新",
+        plain: [
+          "“金教材”不是包装漂亮的教材，而是高质量、能服务教学改革的教材成果。职业教育教材要体现岗位任务、企业项目、工作流程和职业能力，不能只像普通教材那样讲知识点。",
+          "“活页式教材”可以理解为可按任务、项目、模块灵活组合的教材；“工作手册式教材”更像企业实际工作流程说明书；“数字教材”不是 PDF，而是能嵌入视频、题库、交互任务、学习记录和资源链接的新型教材。"
+        ],
+        goals: [
+          "教材内容对接岗位和真实任务",
+          "校企共同开发",
+          "符合教材管理和审核要求",
+          "有数字资源、题库、案例、互动内容",
+          "教师会用，学生能学，过程有数据"
+        ],
+        departments: ["教务处教材管理口", "教材委员会", "二级学院", "课程团队", "出版社/文轩"],
+        products: ["文轩：数字教材、出版与内容资源", "学堂在线：课程学习空间", "园丁邦/小帆：练测数据", "我方：资源加工和应用运营"],
+        opportunities: [
+          "数字教材运营看板：查看教材是否被真实使用",
+          "教材审核流程：解决内容合规问题",
+          "版权管理：避免素材侵权",
+          "教材质量评价报告：用于验收和成果申报"
+        ],
+        quotes: [
+          { text: "“打造‘双元开发、形态多样’的金教材”。", source: "本地政策文件《第二期“双高计划”标准框架.pdf》" },
+          { text: "“教材数字化及教学资源数字化是教育数字化的重要形式”。", source: "教育部官网专家文章《加快推进高质量数字教材建设》", url: "https://www.moe.gov.cn/jyb_xwfb/moe_2082/2024/2024_zl04/202404/t20240409_1124623.html" },
+          { text: "数字教材要体现“动态性、针对性、多元性和交互性”。", source: "教育部官网专家文章《推进教材数字化转型是时代要求和趋势》", url: "https://www.moe.gov.cn/jyb_xwfb/moe_2082/2024/2024_zl04/202403/t20240314_1120287.html" },
+          { text: "职业院校教材建设、审核、选用和监督都有明确管理要求。", source: "教育部《职业院校教材管理办法》", url: "https://www.moe.gov.cn/srcsite/A26/moe_714/202001/t20200107_414578.html" }
+        ]
+      },
+      {
+        id: "teacher",
+        color: "teacher",
+        title: "教师数字素养与 AI 应用",
+        short: "老师要从会点工具变成会设计 AI 教学",
+        plain: [
+          "“教师数字素养”不是会不会用电脑，而是教师能不能把数字平台、AI 工具、数据分析和数字资源真正用到教学设计、课堂实施、作业评价和课程建设中。",
+          "AI 工具可以帮老师备课、生成题目、分析作业、做个性化答疑，但如果老师不知道怎么设计教学活动，AI 只会变成一个演示功能。"
+        ],
+        goals: [
+          "教师会用数字平台和 AI 工具",
+          "能设计 AI 课程活动",
+          "能用 AI 辅助备课、评价和反馈",
+          "能形成教学创新案例",
+          "懂 AI 使用规范和安全边界"
+        ],
+        departments: ["教师发展中心", "人事处", "教务处", "二级学院", "信息化部门"],
+        products: ["学堂在线：AI 备课、AI 课程、智能学伴", "我方：教师工作坊、样板课共创、案例沉淀"],
+        opportunities: [
+          "教师 AI 能力测评：判断教师目前能力和培训缺口",
+          "AI 应用工作坊：围绕真实课程训练老师使用 AI",
+          "AI 教学案例库：沉淀优秀教师应用案例",
+          "生成式 AI 应用规范培训：解决内容真实性、版权、隐私和伦理问题"
+        ],
+        quotes: [
+          { text: "“以提高教师数字素养为关键”。", source: "教育部《数字化赋能教师发展行动》", url: "https://www.moe.gov.cn/srcsite/A10/s7034/202507/t20250704_1196586.html" },
+          { text: "“以数字技术、人工智能技术融合创新应用为牵引”。", source: "教育部《数字化赋能教师发展行动》", url: "https://www.moe.gov.cn/srcsite/A10/s7034/202507/t20250704_1196586.html" },
+          { text: "全面深入推动“人工智能+教育”。", source: "教育部国家教育数字化战略行动2026年部署会", url: "https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/moe_1485/202603/t20260331_1432621.html" }
+        ]
+      },
+      {
+        id: "student-competition",
+        color: "competition",
+        title: "学生技能与创新创业比赛",
+        short: "以赛促学，把课程能力转成获奖项目",
+        plain: [
+          "学生比赛不是额外活动，而是学校人才培养质量的外部展示。高职常见目标包括世界职业院校技能大赛、中国国际大学生创新大赛、省级技能赛、校内选拔赛等。",
+          "“以赛促学”可以理解为用比赛倒逼学生真会做项目、真会解决问题；“以赛促教”是用比赛反推课程、教材、实训和教师指导方式。做方案时，要把比赛目标拆成选题、训练、资源、过程数据、成果包装和宣传推广。"
+        ],
+        goals: [
+          "建立校赛、省赛、国赛递进的备赛机制",
+          "围绕赛道建设真实项目、训练任务和案例资源",
+          "形成学生作品、项目路演、技能展示和获奖材料",
+          "把比赛成果反哺课程建设、教材案例和专业群成果"
+        ],
+        departments: ["教务处", "学生处/团委", "创新创业学院", "二级学院", "产教融合处", "实训中心"],
+        products: ["学堂在线：项目式课程、训练资源、在线辅导", "文轩：比赛案例转教材与数字资源", "园丁邦/小帆：训练测评与评价数据", "我方：赛项拆解、备赛资源包、成果包装"],
+        opportunities: [
+          "赛项资源库：按赛道沉淀案例、任务书、评分点和优秀作品",
+          "备赛训练营：把学生训练拆成阶段任务、作品迭代和模拟评审",
+          "创新创业项目孵化：帮助学生项目完成商业计划书、路演 PPT、视频和答辩稿",
+          "获奖成果转化包：把比赛项目写进课程、教材、专业群和招生宣传"
+        ],
+        quotes: [
+          { text: "2025年世界职业院校技能大赛共设置42个赛道。", source: "教育部《2025年世界职业院校技能大赛实施方案》", url: "https://www.moe.gov.cn/srcsite/A07/s7055/202506/t20250617_1194543.html" },
+          { text: "大赛实行初赛、复赛、总决赛三级赛制。", source: "教育部《2025年世界职业院校技能大赛实施方案》", url: "https://www.moe.gov.cn/srcsite/A07/s7055/202506/t20250617_1194543.html" },
+          { text: "要推进成果转化和应用，发挥大赛对高技能人才培养的引领作用。", source: "教育部《2025年世界职业院校技能大赛获奖名单通知》", url: "https://www.moe.gov.cn/srcsite/A07/zcs_yxds/s3069/202603/t20260331_1432573.html" },
+          { text: "中国国际大学生创新大赛主题为“我敢闯，我会创”。", source: "教育部《中国国际大学生创新大赛（2025）通知》", url: "https://www.moe.gov.cn/srcsite/A08/s5672/202505/t20250509_1189810.html" }
+        ]
+      },
+      {
+        id: "teacher-competition",
+        color: "competition",
+        title: "教师教学能力比赛",
+        short: "以赛促教，把教师能力变成可展示课例",
+        plain: [
+          "教师教学能力比赛关注的不是老师会不会讲课，而是教师团队能不能围绕专业标准、课程思政、教学设计、课堂实施、学习评价和教学反思，形成一套完整的教学改革样板。",
+          "对学校来说，比赛获奖既是教师发展成果，也是课程建设、课堂革命和双师型队伍建设的证明。对方案来说，不能只做工具培训，还要帮助教师打磨参赛课程、课堂实录、教学实施报告和答辩表达。"
+        ],
+        goals: [
+          "提升教师教学设计、数字化教学和评价改进能力",
+          "形成可参赛的教学团队、教学实施报告和课堂实录",
+          "把比赛课例沉淀为校级示范课、在线精品课程或教师培训案例",
+          "服务双师型教师队伍建设和教学改革成果申报"
+        ],
+        departments: ["教师发展中心", "教务处", "人事处", "二级学院", "课程团队"],
+        products: ["学堂在线：AI 备课、课程平台、课堂资源", "园丁邦/小帆：作业评价和考试数据", "我方：参赛课例打磨、教学实施报告、答辩材料"],
+        opportunities: [
+          "教学能力比赛训练营：按比赛要求训练教学设计、课堂呈现和答辩",
+          "参赛课例共创：把现有课程升级成有标准、有资源、有数据的比赛课例",
+          "课堂实录脚本与拍摄支持：解决老师会教但不会呈现的问题",
+          "优秀课例库：把参赛成果沉淀为校内教师培训资源"
+        ],
+        quotes: [
+          { text: "比赛发挥赛事风向标作用，服务教学改革和双师型教师队伍建设。", source: "教育部办公厅《2023年全国职业院校技能大赛教学能力比赛获奖名单公告》", url: "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A07/202404/t20240423_1127077.html" },
+          { text: "教学能力比赛可带动以赛促教、以赛促研、以赛促建、以赛促改。", source: "教育部办公厅《2021年全国职业院校技能大赛教学能力比赛获奖名单公告》", url: "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202201/t20220121_595627.html" },
+          { text: "比赛要求落实职业教育国家教学标准和课程思政要求。", source: "教育部办公厅《2023年全国职业院校技能大赛教学能力比赛获奖名单公告》", url: "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A07/202404/t20240423_1127077.html" }
+        ]
+      },
+      {
+        id: "project-application",
+        color: "project",
+        title: "课题项目与成果奖申报",
+        short: "把建设过程提前设计成可立项、可结题、可获奖",
+        plain: [
+          "课题、专项项目和教学成果奖不是项目结束后临时写材料，而是从一开始就要设计研究问题、实施路径、数据证据、阶段成果和推广价值。高职常见目标包括教研教改课题、教育部人文社科项目、现场工程师专项、专业教学资源库、教学成果奖等。",
+          "“课题立项”看重问题价值、研究基础、方法路径和预期成果；“项目验收”看重建设任务是否完成、应用效果是否真实；“教学成果奖”看重长期实践、创新性、推广价值和可证明成效。"
+        ],
+        goals: [
+          "把学校建设需求转成明确的研究问题和项目题目",
+          "提前设计过程数据、阶段成果、论文报告、案例和应用证明",
+          "形成申报书、任务书、中期材料、结题报告和成果推广材料",
+          "让课程、教材、比赛、评价数据都能服务成果申报"
+        ],
+        departments: ["科研处", "教务处", "发展规划处/双高办", "教师发展中心", "二级学院", "产教融合处"],
+        products: ["学堂在线：课程运行与学习数据", "文轩：教材成果和出版资源", "园丁邦/小帆：评价证据", "我方：课题设计、申报材料、成果提炼与结题报告"],
+        opportunities: [
+          "项目申报策划库：按政策方向生成选题、研究框架和任务清单",
+          "课题证据采集：从课程、教材、考试、比赛和培训中沉淀数据",
+          "成果奖孵化服务：把连续建设过程提炼成教学成果奖逻辑",
+          "现场工程师/产教融合专项方案：引入企业岗位和真实任务形成申报基础"
+        ],
+        quotes: [
+          { text: "教育部人文社科项目申报学科范围包含教育学、管理学等方向。", source: "教育部社科司《2025年度人文社会科学研究一般项目申报通知》", url: "https://www.moe.gov.cn/s78/A13/tongzhi/202502/t20250221_1179941.html" },
+          { text: "现场工程师专项要求校企联合制定方案、签署协议、联合申报。", source: "教育部等五部门《职业教育现场工程师专项培养计划通知》", url: "https://www.moe.gov.cn/srcsite/A07/s7055/202211/t20221104_932353.html" },
+          { text: "国家级教学成果奖包括职业教育类别。", source: "教育部《关于开展2022年国家级教学成果奖评审工作的通知》", url: "https://www.moe.gov.cn/srcsite/A10/s7058/202209/t20220919_662794.html" },
+          { text: "职业教育国家级教学成果奖成果要总结、提炼并宣传推广。", source: "教育部职业教育与成人教育司《2022年职业教育国家级教学成果奖获奖成果宣传推广通知》", url: "https://www.moe.gov.cn/s78/A07/A07_sjhj/202307/t20230731_1071682.html" }
+        ]
+      },
+      {
+        id: "industry",
+        color: "industry",
+        title: "产教融合与产业资源",
+        short: "把企业真实工作内容变成教学资源",
+        plain: [
+          "“产教融合”就是产业和教育不能分开。职业院校培养的是面向岗位的技术技能人才，所以企业要参与专业怎么设、课程怎么教、教材怎么编、学生在哪里练。",
+          "“市域产教联合体”可以理解为在一个城市或区域内，把政府、学校、企业、产业园区组织起来，共同培养人才、建设实训基地、开发课程和服务产业。"
+        ],
+        goals: [
+          "建产业学院、市域产教联合体、实训基地",
+          "企业参与课程教材开发",
+          "真实项目进入课堂",
+          "学生学习内容贴近岗位",
+          "教师参与企业实践"
+        ],
+        departments: ["产教融合处/校企合作处", "二级学院", "专业群负责人", "实训中心"],
+        products: ["现有产品覆盖较弱", "我方可把企业材料转成案例、任务和课程资源", "学堂在线/文轩可承接课程与教材呈现"],
+        opportunities: [
+          "产业案例资源库：把企业真实案例转成教学材料",
+          "岗位任务库：把岗位工作拆成学生任务",
+          "企业导师库：引入企业专家参与课程",
+          "虚拟仿真实训合作商：补真实设备和场景不足"
+        ],
+        quotes: [
+          { text: "联合体兼具“人才培养、创新创业、促进产业经济高质量发展”功能。", source: "教育部市域产教联合体建设通知", url: "https://hudong.moe.gov.cn/srcsite/A07/s7055/202304/t20230421_1056642.html" },
+          { text: "企业深度参与“教材课程开发、师资队伍建设”。", source: "教育部市域产教联合体建设通知", url: "https://hudong.moe.gov.cn/srcsite/A07/s7055/202304/t20230421_1056642.html" },
+          { text: "负责校企合作规划、合作平台和产教融合项目管理。", source: "东莞职业技术学院产教融合办公室职责", url: "https://cjrh.dgpt.edu.cn/bmjj/gzzz.htm" }
+        ]
+      },
+      {
+        id: "quality",
+        color: "quality",
+        title: "教学评价与质量诊改",
+        short: "用数据说明教学有没有效果，哪里需要改",
+        plain: [
+          "“质量诊改”就是教学质量的体检和改进。学校做了课程、教材、平台之后，要能回答：学生学得怎么样，老师教得怎么样，课程有没有问题，下一步怎么改。",
+          "“诊”是诊断，用作业、考试、课堂互动、课程学习记录发现问题；“改”是改进，根据数据调整教学内容、资源、题目和教学方法。"
+        ],
+        goals: [
+          "采集作业、考试、课程运行、课堂互动、学习过程数据",
+          "形成学情分析、课程运行报告、考试质量分析和诊改报告",
+          "为双高、在线精品课程、内部质量保证提供佐证"
+        ],
+        departments: ["质量办/质量管理处", "教务处", "二级学院", "信息化部门"],
+        products: ["园丁邦：AI 批阅和学情分析", "小帆：网络阅卷和成绩分析", "学堂在线：课程学习和课堂互动数据", "我方：诊改报告和成果材料"],
+        opportunities: [
+          "教学质量驾驶舱：把关键教学数据集中展示",
+          "多源数据汇聚：打通作业、考试、课堂、课程数据",
+          "诊改报告自动生成：减少手工整理报告",
+          "成果佐证材料库：服务双高和课程申报"
+        ],
+        quotes: [
+          { text: "负责质量监控、绩效考核和内部质量诊改。", source: "日照职业技术学院质量办职责", url: "https://www.rzpt.cn/zzjg1/zljk/gzzz.htm" },
+          { text: "负责“数据的汇总、分析、反馈”。", source: "日照职业技术学院质量办职责", url: "https://www.rzpt.cn/zzjg1/zljk/gzzz.htm" },
+          { text: "教育数字化强调“治理为基”。", source: "教育部等九部门《加快推进教育数字化的意见》", url: "https://www.moe.gov.cn/srcsite/A01/s7048/202504/t20250416_1187476.html" }
+        ]
+      },
+      {
+        id: "data",
+        color: "data",
+        title: "教育数字化与数据治理",
+        short: "让多个平台、资源和数据能连起来、管起来",
+        plain: [
+          "“数据治理”就是把学校各个平台的数据管清楚、连起来、用起来。比如课程平台有学习数据，阅卷系统有考试数据，作业系统有作业数据，教材平台有阅读数据，如果这些数据互不相通，教务处就很难整体判断教学质量。",
+          "“平台集成”是让不同系统能对接；“统一身份”是师生不用每个平台单独一套账号；“资源目录”是知道学校有哪些课程、教材、题库和视频；“AI 合规”是保证 AI 生成内容、学生数据和隐私使用有规则。"
+        ],
+        goals: [
+          "平台互联",
+          "资源治理",
+          "数据汇聚",
+          "统一身份",
+          "数据安全",
+          "AI 合规",
+          "围绕教学应用，而不是为了建系统而建系统"
+        ],
+        departments: ["信息化办公室/大数据中心", "网信部门", "教务处", "二级学院"],
+        products: ["学堂在线：课程平台和部分教学数据", "园丁邦/小帆：评价数据", "文轩：数字教材资源"],
+        opportunities: [
+          "教育数据中台：汇聚多系统数据",
+          "统一身份认证：降低登录和管理成本",
+          "资源目录：统一管理课程、教材、题库、案例",
+          "AI 合规和数据安全服务：降低学校使用 AI 的风险"
+        ],
+        quotes: [
+          { text: "“应用导向、治理为基”。", source: "教育部等九部门《加快推进教育数字化的意见》", url: "https://www.moe.gov.cn/srcsite/A01/s7048/202504/t20250416_1187476.html" },
+          { text: "“联结为先、内容为本”。", source: "教育部等九部门《加快推进教育数字化的意见》", url: "https://www.moe.gov.cn/srcsite/A01/s7048/202504/t20250416_1187476.html" },
+          { text: "要完善标准、提升质量、联通数据、拓展应用和试点探索。", source: "教育部职业教育数字化工作进展材料", url: "https://www.moe.gov.cn/jyb_xwfb/xw_fbh/moe_2606/2023/cfh_0209/cailiao/202302/t20230209_1043114.html" }
+        ]
+      },
+      {
+        id: "outcome",
+        color: "outcome",
+        title: "成果申报与验收",
+        short: "把建设过程变成能验收、能申报、能汇报的材料",
+        plain: [
+          "“成果申报与验收”就是把项目做过的事情整理成能被检查、能被汇报、能被评审的材料。很多学校不是没有建设，而是资料散在老师电脑、平台后台和各部门文件夹里，最后难以证明成效。",
+          "“佐证材料”就是证明材料，比如课程运行数据、学生作业数据、教材截图、教师培训签到、案例报告、获奖证明、平台后台统计等。"
+        ],
+        goals: [
+          "建设成果有台账",
+          "课程有运行报告",
+          "教材有建设和应用记录",
+          "评价有数据分析",
+          "教师有培训和案例",
+          "项目有申报和验收材料"
+        ],
+        departments: ["教务处", "质量办", "发展规划处/双高办", "二级学院"],
+        products: ["学堂在线/园丁邦/小帆：数据证据", "文轩：教材成果", "我方：成果包装、运行报告、申报材料"],
+        opportunities: [
+          "建设成果台账：记录每个模块的交付成果和证明材料",
+          "申报材料助手：帮助生成申报书、汇报稿和验收材料",
+          "双高佐证库：按指标整理证明材料",
+          "案例包装：把项目写成学校可展示案例"
+        ],
+        quotes: [
+          { text: "第二期“双高计划”标准框架用于项目遴选推荐、建设管理和绩效评价。", source: "本地政策文件《第二期“双高计划”标准框架.pdf》" },
+          { text: "课程要持续建设、动态更新并提供教学服务。", source: "教育部 2022 年职业教育国家在线精品课程遴选通知", url: "https://www.moe.gov.cn/srcsite/A07/moe_953/202208/t20220809_651731.html" }
+        ]
+      }
+    ];
+
+    const nav = document.getElementById("nav");
+    const grid = document.getElementById("flowGrid");
+    const cards = document.getElementById("cards");
+    const officialList = document.getElementById("officialDocs");
+    const folderList = document.getElementById("policyFolders");
+    const glossaryList = document.getElementById("glossaryTerms");
+    const search = document.getElementById("search");
+    let activeId = themes[0].id;
+
+    function esc(text) {
+      return String(text).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#039;" }[ch]));
+    }
+
+    function pills(items) {
+      return items.map(item => `<span class="pill">${esc(item)}</span>`).join("");
+    }
+
+    function list(items) {
+      return `<ul>${items.map(item => `<li>${esc(item)}</li>`).join("")}</ul>`;
+    }
+
+    function quoteHtml(quotes) {
+      return quotes.map(q => `
+        <div class="quote">
+          <b>${esc(q.source)}：</b>${esc(q.text)}
+          ${q.url ? `<br><a href="${q.url}" target="_blank" rel="noopener noreferrer">查看来源</a>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function renderOfficialDocs() {
+      officialList.innerHTML = officialDocs.map(doc => `
+        <article class="official-card">
+          <h3>${esc(doc.title)}</h3>
+          <div class="official-meta">
+            <span class="official-tag">${esc(doc.type)}</span>
+            <span class="official-tag">${esc(doc.date)}</span>
+            <span class="official-tag">教育部官网</span>
+          </div>
+          <p><strong>官方要点：</strong>${esc(doc.focus)}</p>
+          <p><strong>趋势判断：</strong>${esc(doc.trend)}</p>
+          <p><strong>关键短句：</strong>${esc(doc.quote)}</p>
+          <p><strong>校方需求：</strong>${esc(doc.school)}</p>
+          <p><strong>公司入口：</strong>${esc(doc.company)}</p>
+          <a href="${doc.url}" target="_blank" rel="noopener noreferrer">查看教育部原文</a>
+        </article>
+      `).join("");
+    }
+
+    function renderPolicyFolders() {
+      folderList.innerHTML = policyFolders.map(folder => `
+        <article class="library-card">
+          <h3>${esc(folder.title)}</h3>
+          <span class="path-chip">${esc(folder.path)}</span>
+          <p><strong>资料用途：</strong>${esc(folder.use)}</p>
+          <p><strong>方案场景：</strong>${esc(folder.scenario)}</p>
+          <p><strong>后续更新：</strong>${esc(folder.next)}</p>
+        </article>
+      `).join("");
+    }
+
+    function renderGlossary() {
+      glossaryList.innerHTML = glossaryTerms.map(item => `
+        <article class="term-card">
+          <h3>${esc(item.term)}</h3>
+          <span class="term-type">${esc(item.type)}</span>
+          <p><strong>说明：</strong>${esc(item.explain)}</p>
+          <p><strong>方案中怎么用：</strong>${esc(item.use)}</p>
+        </article>
+      `).join("");
+    }
+
+    function trendText(theme) {
+      const trends = {
+        "key-elements": "未来趋势是从单点平台采购转向专业、课程、教材、教师、实训的联动建设，项目成果必须能被运行数据和验收材料证明。",
+        "double-high": "未来趋势是“双高”建设更强调服务产业、标志性成果和绩效评价，学校会越来越需要指标拆解、过程台账和成果包装。",
+        "online-course": "未来趋势是课程从资源上传转向持续运营，平台数据、教学活动和动态更新会成为申报和验收的关键证据。",
+        "textbook": "未来趋势是教材从静态纸书转向数字化、项目化、可互动、可评价的新型教材，教材建设会和课程运行、版权审核、应用数据绑定。",
+        "teacher": "未来趋势是教师培训从工具演示转向真实课程场景中的 AI 教学设计、评价反馈和案例沉淀。",
+        "student-competition": "未来趋势是学生比赛从赛前突击转向常态化训练、课程化培养和成果转化，比赛成果会反哺专业群、课程和招生宣传。",
+        "teacher-competition": "未来趋势是教师比赛从个人展示转向团队化、数字化、标准化的教学改革样板，比赛成果会沉淀为校内教师发展资源。",
+        "project-application": "未来趋势是课题和成果奖从后期写材料转向前期设计证据链，课程、教材、比赛和评价数据都要服务立项、结题和推广。",
+        "industry": "未来趋势是产教融合从签协议转向真实岗位、真实任务、真实项目进课程，企业资源要能转化为教学内容和训练场景。",
+        "quality": "未来趋势是质量诊改从人工汇总表格转向多源数据分析，学校要用作业、考试、课程运行和评价数据证明教学改进。",
+        "data": "未来趋势是教育数字化从多系统并存转向数据治理、平台联通、资源目录和 AI 合规，系统建设要服务具体教学应用。",
+        "outcome": "未来趋势是学校建设从“做过了”转向“能证明、能申报、能验收、能推广”，成果台账和佐证材料会越来越重要。"
+      };
+      return trends[theme.id] || "未来趋势是从单点建设转向目标牵引、过程证据和成果转化。";
+    }
+
+    function needText(theme) {
+      const needs = {
+        "key-elements": "校方通常卡在政策语言太大、部门任务分散、专业课程教材教师实训各做各的，最后难以形成一套能验收的建设闭环。",
+        "double-high": "双高办和教务处关心的是指标怎么拆、任务谁承担、佐证材料怎么收、建设成果如何被专家看懂。",
+        "online-course": "课程负责人常见问题是有资源但缺运营，有平台但缺数据，有课堂实践但缺申报材料和持续更新机制。",
+        "textbook": "教材团队常见问题是内容还停留在讲义或 PDF，缺企业任务、数字资源、互动练习、审核流程和应用数据。",
+        "teacher": "教师发展部门和老师的问题是培训容易停在工具介绍，难以变成一门课的真实教学设计、作业评价和案例成果。",
+        "student-competition": "二级学院和指导老师的问题是赛道理解不深、训练节奏不稳、作品迭代不足，比赛结束后成果也难以沉淀。",
+        "teacher-competition": "老师的问题是会教但不会按比赛逻辑表达，缺教学实施报告、课堂实录脚本、数据证据和答辩材料。",
+        "project-application": "科研处和老师的问题是实践很多但提炼不够，申报题目、研究框架、数据证据、阶段成果和推广价值没有提前设计。",
+        "industry": "学校往往有企业合作，但企业材料没有转成课程案例、岗位任务、实训项目和可评价的学习成果。",
+        "quality": "质量办和教务处的问题是数据散在多个系统，人工汇总慢，诊断报告难以说明具体教学改进。",
+        "data": "信息化部门的问题是系统多、账号多、数据散、资源目录不清，AI 使用还涉及隐私、版权和安全边界。",
+        "outcome": "项目组的问题是平时建设材料散、验收前临时补，难以把课程、教材、比赛、培训和数据组织成成果叙事。"
+      };
+      return needs[theme.id] || "校方需要把目标、部门任务、过程材料和最终成果对应起来。";
+    }
+
+    function responseText(theme) {
+      const responses = {
+        "key-elements": "公司侧要做的是政策翻译和资源整合：把大政策拆成建设任务，再用课程、教材、评价、培训和成果材料串成闭环。",
+        "double-high": "公司侧要围绕双高指标做项目管理：给出指标对标表、产品组合、数据证据、成果台账和汇报材料。",
+        "online-course": "公司侧要提供课程运营服务，而不是只交付资源包：帮学校完成样板课、运行数据、持续更新和申报材料。",
+        "textbook": "公司侧要把文轩数字教材和课程平台、题库评价、版权审核、应用数据结合起来，形成金教材建设方案。",
+        "teacher": "公司侧要从真实课程出发做 AI 工作坊，把工具培训变成样板课共创、作业评价、教学案例和能力测评。",
+        "student-competition": "公司侧要把赛项拆解、训练资源、项目孵化、模拟评审和成果包装打包，帮助学校从备赛走到成果转化。",
+        "teacher-competition": "公司侧要做参赛课例共创，帮助教师完成教学设计、课堂实录、实施报告、评价证据和答辩表达。",
+        "project-application": "公司侧要做课题和成果奖孵化：从选题、框架、数据证据到申报书、结题报告和推广材料全程设计。",
+        "industry": "公司侧要寻找企业或合作商，把真实岗位和项目转成案例库、任务库、课程资源、数字教材和虚拟仿真实训。",
+        "quality": "公司侧要用园丁邦、小帆、学堂在线等数据做多源评价，把结果输出成诊改报告、质量看板和成果佐证。",
+        "data": "公司侧要把已有平台接入统一资源和数据逻辑，必要时引入数据中台、统一身份、AI 合规和安全服务。",
+        "outcome": "公司侧要做成果管理：把过程数据、资源截图、获奖证明、培训记录和报告材料整理成可申报、可验收的成果库。"
+      };
+      return responses[theme.id] || "公司侧要把产品能力转成客户目标所需的交付成果。";
+    }
+
+    function policyCell(theme) {
+      const firstQuote = theme.quotes[0] ? `关键句：${theme.quotes[0].text}` : "";
+      return `<p>${esc(theme.plain[0])}</p><p><strong>趋势：</strong>${esc(trendText(theme))}</p>${firstQuote ? `<p>${esc(firstQuote)}</p>` : ""}`;
+    }
+
+    function schoolCell(theme) {
+      return `<p>${esc(needText(theme))}</p><span class="mini-label">牵头/参与部门</span>${pills(theme.departments)}`;
+    }
+
+    function companyCell(theme) {
+      return `<p>${esc(responseText(theme))}</p><span class="mini-label">产品与服务组合</span>${list(theme.products.concat(theme.opportunities.slice(0, 3)))}`;
+    }
+
+    function bridgeText(theme) {
+      return `互通逻辑：用“${esc(theme.title)}”这个目标把三维连起来。政策、比赛或申报项目提供依据；校方部门和老师提出真实任务；公司把产品、内容建设、合作商和申报材料组合成可交付成果。`;
+    }
+
+    function renderNav() {
+      nav.innerHTML = themes.map(t => `
+        <button type="button" data-id="${t.id}" data-color="${t.color}" style="border-left-color: var(--${t.color});">
+          ${esc(t.title)}
+          <small>${esc(t.short)}</small>
+        </button>
+      `).join("");
+      nav.querySelectorAll("button").forEach(button => {
+        button.addEventListener("click", () => selectTheme(button.dataset.id));
+      });
+    }
+
+    function renderGrid(filter = "") {
+      const q = filter.trim().toLowerCase();
+      const filtered = themes.filter(t => {
+        const text = JSON.stringify(t).toLowerCase();
+        return !q || text.includes(q);
+      });
+      document.querySelectorAll(".theme-row-cell").forEach(el => el.remove());
+      filtered.forEach(t => {
+        const cells = [
+          `<div class="cell theme-cell theme-row-cell" data-id="${t.id}" data-color="${t.color}"><b>${esc(t.title)}</b>${esc(t.short)}</div>`,
+          `<div class="cell theme-row-cell" data-id="${t.id}">${policyCell(t)}</div>`,
+          `<div class="cell theme-row-cell" data-id="${t.id}">${schoolCell(t)}</div>`,
+          `<div class="cell theme-row-cell" data-id="${t.id}">${companyCell(t)}</div>`
+        ];
+        cells.forEach(html => grid.insertAdjacentHTML("beforeend", html));
+      });
+      grid.querySelectorAll(".theme-row-cell").forEach(cell => {
+        cell.addEventListener("click", () => selectTheme(cell.dataset.id));
+      });
+      markActive();
+    }
+
+    function renderDetail(theme) {
+      document.getElementById("detailKicker").textContent = "目标主题";
+      document.getElementById("detailTitle").textContent = theme.title;
+      document.getElementById("detailBody").innerHTML = `
+        <div class="detail-section"><h3>三维互通</h3><div class="bridge">${bridgeText(theme)}</div></div>
+        <div class="detail-section"><h3>维度一：政策文件 / 比赛 / 申报项目解读</h3>
+          <span class="mini-label">分析思路</span>${theme.plain.map(p => `<p>${esc(p)}</p>`).join("")}
+          <span class="mini-label">未来趋势</span><p>${esc(trendText(theme))}</p>
+          <span class="mini-label">关键句摘录与出处</span>${quoteHtml(theme.quotes)}
+        </div>
+        <div class="detail-section"><h3>维度二：校方、部门或老师的问题和需求</h3>
+          <p>${esc(needText(theme))}</p>
+          <span class="mini-label">学校要实现什么</span>${list(theme.goals)}
+          <span class="mini-label">一般负责部门</span><p>${pills(theme.departments)}</p>
+        </div>
+        <div class="detail-section"><h3>维度三：公司应对方案</h3>
+          <p>${esc(responseText(theme))}</p>
+          <span class="mini-label">现有产品怎么接</span>${list(theme.products)}
+          <span class="mini-label">可拓展方向</span>${list(theme.opportunities)}
+        </div>
+      `;
+    }
+
+    function renderCards() {
+      cards.innerHTML = themes.map(t => `
+        <article class="card" id="card-${t.id}" data-color="${t.color}">
+          <h3>${esc(t.title)}</h3>
+          <p><strong>三维互通：</strong>${bridgeText(t)}</p>
+          ${t.plain.map(p => `<p><strong>维度一说明：</strong>${esc(p)}</p>`).join("")}
+          <p><strong>未来趋势：</strong>${esc(trendText(t))}</p>
+          ${quoteHtml(t.quotes)}
+          <p><strong>维度二需求：</strong>${esc(needText(t))}</p>
+          <p><strong>学校要实现什么：</strong>${t.goals.map(esc).join("；")}</p>
+          <p><strong>一般负责部门：</strong>${t.departments.map(esc).join("、")}</p>
+          <p><strong>维度三应对：</strong>${esc(responseText(t))}</p>
+          <p><strong>现有产品怎么接：</strong>${t.products.map(esc).join("；")}</p>
+          <p><strong>可拓展方向：</strong>${t.opportunities.map(esc).join("；")}</p>
+        </article>
+      `).join("");
+    }
+
+    function markActive() {
+      document.querySelectorAll("[data-id]").forEach(el => {
+        el.classList.toggle("active", el.dataset.id === activeId);
+      });
+    }
+
+    function selectTheme(id) {
+      activeId = id;
+      const theme = themes.find(t => t.id === id) || themes[0];
+      renderDetail(theme);
+      markActive();
+    }
+
+    document.querySelectorAll("[data-jump]").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll("[data-jump]").forEach(b => b.classList.remove("active"));
+        button.classList.add("active");
+        document.querySelector(button.dataset.jump).scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    search.addEventListener("input", () => renderGrid(search.value));
+
+    renderNav();
+    renderPolicyFolders();
+    renderOfficialDocs();
+    renderGlossary();
+    renderGrid();
+    renderCards();
+    selectTheme(activeId);
+  </script>
+</body>
+</html>
